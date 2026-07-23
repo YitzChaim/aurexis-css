@@ -1,0 +1,122 @@
+/* ============================================================
+   AUREXIS GOLD — Full Bootstrap 5 Theme (Light + Dark)
+   Drop this in after the Bootstrap stylesheet. Toggle themes by
+   setting  <html data-bs-theme="light">  or  data-bs-theme="dark".
+
+   Color story:
+   - Gold / warning / rust  → ore, mineral, the mining identity
+   - Sage / teal            → ESG: land rehabilitation, clean water
+   - Slate                  → structural chrome (nav, footer)
+   ============================================================ */
+
+:root,
+[data-bs-theme="light"] {
+  /* ---- Bootstrap semantic colors ---- */
+  --bs-primary:    #C9971F;  --bs-primary-rgb:    201,151,31;   /* Gold ore */
+  --bs-secondary:  #2F3E46;  --bs-secondary-rgb:  47,62,70;     /* Slate */
+  --bs-success:    #4C7A5E;  --bs-success-rgb:    76,122,94;    /* Sage — land/rehab */
+  --bs-info:       #4A8FA3;  --bs-info-rgb:       74,143,163;   /* Teal — clean water */
+  --bs-warning:    #DB8B2B;  --bs-warning-rgb:    219,139,43;   /* Burnt ochre */
+  --bs-danger:     #B3402C;  --bs-danger-rgb:     179,64,44;    /* Rust red */
+  --bs-light:      #F4EFE6;  --bs-light-rgb:      244,239,230;
+  --bs-dark:       #2F3E46;  --bs-dark-rgb:       47,62,70;
+
+  /* ---- Base page ---- */
+  --bs-body-bg:      #FDFBF7;  --bs-body-bg-rgb:    253,251,247;
+  --bs-body-color:   #2E2A22;  --bs-body-color-rgb: 46,42,34;
+  --bs-border-color: #EAE3D2;
+
+  --bs-link-color:       #C9971F; --bs-link-color-rgb: 201,151,31;
+  --bs-link-hover-color: #8C6118; --bs-link-hover-color-rgb: 140,97,24;
+
+  /* ---- Custom brand tokens (not native Bootstrap) ---- */
+  --aurexis-chrome-bg:    #2F3E46;  /* navbar / footer — distinct from page + cards */
+  --aurexis-chrome-color: #FDFBF7;
+  --aurexis-card-bg:      #F4EFE6;  /* cards lift slightly off the page background */
+  --aurexis-accent:       #8C6118;  --aurexis-accent-rgb: 140,97,24;
+  --aurexis-btn-on-color: #FDFBF7;  /* text color placed on top of any accent button */
+}
+
+[data-bs-theme="dark"] {
+  --bs-primary:    #D9A62D;  --bs-primary-rgb:    217,166,45;
+  --bs-secondary:  #7E97A1;  --bs-secondary-rgb:  126,151,161;
+  --bs-success:    #6FAE8B;  --bs-success-rgb:    111,174,139;
+  --bs-info:       #6BB3C7;  --bs-info-rgb:       107,179,199;
+  --bs-warning:    #E8A23A;  --bs-warning-rgb:    232,162,58;
+  --bs-danger:     #D1573C;  --bs-danger-rgb:     209,87,60;
+  --bs-light:      #F4EFE6;  --bs-light-rgb:      244,239,230;
+  --bs-dark:       #14191B;  --bs-dark-rgb:       20,25,27;
+
+  --bs-body-bg:      #14191B;  --bs-body-bg-rgb:    20,25,27;
+  --bs-body-color:   #F4EFE6;  --bs-body-color-rgb: 244,239,230;
+  --bs-border-color: #2C3538;
+
+  --bs-link-color:       #D9A62D; --bs-link-color-rgb: 217,166,45;
+  --bs-link-hover-color: #F2B33D; --bs-link-hover-color-rgb: 242,179,61;
+
+  --aurexis-chrome-bg:    #0E1214;  /* deepest surface in dark mode — anchors the chrome */
+  --aurexis-chrome-color: #F4EFE6;
+  --aurexis-card-bg:      #1E2528;  /* elevated slightly above the body background */
+  --aurexis-accent:       #B37D2A;  --aurexis-accent-rgb: 179,125,42;
+  --aurexis-btn-on-color: #14191B;
+}
+
+/* Smooth theme switch */
+body, .card, .navbar, .site-footer, .btn, .alert {
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  body, .card, .navbar, .site-footer, .btn, .alert { transition: none; }
+}
+
+/* ============================================================
+   COMPONENTS
+   Bootstrap bakes each component's colors into local variables
+   at build time, so they don't inherit root vars automatically.
+   These overrides route every state through var() + color-mix()
+   so all six colors stay theme-reactive with zero duplication.
+   ============================================================ */
+
+.btn-primary, .btn-secondary, .btn-success,
+.btn-info, .btn-warning, .btn-danger {
+  --bs-btn-color:          var(--aurexis-btn-on-color);
+  --bs-btn-hover-color:    var(--aurexis-btn-on-color);
+  --bs-btn-active-color:   var(--aurexis-btn-on-color);
+  --bs-btn-disabled-color: var(--aurexis-btn-on-color);
+}
+.btn-primary   { --bs-btn-bg: var(--bs-primary);   --bs-btn-border-color: var(--bs-primary);   --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb); }
+.btn-secondary { --bs-btn-bg: var(--bs-secondary); --bs-btn-border-color: var(--bs-secondary); --bs-btn-focus-shadow-rgb: var(--bs-secondary-rgb); }
+.btn-success   { --bs-btn-bg: var(--bs-success);   --bs-btn-border-color: var(--bs-success);   --bs-btn-focus-shadow-rgb: var(--bs-success-rgb); }
+.btn-info      { --bs-btn-bg: var(--bs-info);      --bs-btn-border-color: var(--bs-info);      --bs-btn-focus-shadow-rgb: var(--bs-info-rgb); }
+.btn-warning   { --bs-btn-bg: var(--bs-warning);   --bs-btn-border-color: var(--bs-warning);   --bs-btn-focus-shadow-rgb: var(--bs-warning-rgb); }
+.btn-danger    { --bs-btn-bg: var(--bs-danger);    --bs-btn-border-color: var(--bs-danger);    --bs-btn-focus-shadow-rgb: var(--bs-danger-rgb); }
+
+.btn-primary, .btn-secondary, .btn-success,
+.btn-info, .btn-warning, .btn-danger {
+  --bs-btn-hover-bg:          color-mix(in srgb, var(--bs-btn-bg) 85%, white);
+  --bs-btn-hover-border-color: color-mix(in srgb, var(--bs-btn-bg) 85%, white);
+  --bs-btn-active-bg:          color-mix(in srgb, var(--bs-btn-bg) 82%, black);
+  --bs-btn-active-border-color: color-mix(in srgb, var(--bs-btn-bg) 82%, black);
+  --bs-btn-disabled-bg:        var(--bs-btn-bg);
+  --bs-btn-disabled-border-color: var(--bs-btn-bg);
+}
+
+/* Navbar + footer — the "chrome" that stays visually separate from
+   page backgrounds and cards in both themes */
+.site-header, .site-footer {
+  background-color: var(--aurexis-chrome-bg);
+  color: var(--aurexis-chrome-color);
+}
+.site-header a, .site-footer a { color: var(--aurexis-chrome-color); }
+.site-header a:hover, .site-footer a:hover { color: var(--bs-primary); }
+
+/* Cards lift slightly off the page background */
+.card {
+  --bs-card-bg: var(--aurexis-card-bg);
+  --bs-card-border-color: var(--bs-border-color);
+}
+
+/* Alerts + badges follow the same local-variable pattern as buttons.
+   Left as bg-*/text-* utilities here since those already read the
+   root rgb() variables — say the word if you want alert/badge
+   backgrounds themed with the same precision as the buttons above. */
